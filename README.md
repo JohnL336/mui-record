@@ -1,32 +1,30 @@
-# React + TypeScript + Vite
+# MUI practice pages
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Practice pages built with React, Vite and MUI (Material UI). All the content is invented sample content.
 
-Currently, two official plugins are available:
+## Open the pages online
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Page | Link |
+|---|---|
+| Store returns (3 steps) | [Open](https://johnl336.github.io/mui-record/pages/returns/) |
+| Dinner bill splitter | [Open](https://johnl336.github.io/mui-record/pages/dinner/) |
+| City Library reservations | [Open](https://johnl336.github.io/mui-record/pages/library/) |
+| Fitness studio with booking | [Open](https://johnl336.github.io/mui-record/pages/booking/) |
+| Fitness studio schedule (the "before" version) | [Open](https://johnl336.github.io/mui-record/pages/schedule/) |
+| First practice cards (rate your session) | [Open](https://johnl336.github.io/mui-record/pages/practice/) |
 
-## React Compiler
+The main address, <https://johnl336.github.io/mui-record/>, shows the store returns page too.
+The pages fit both desktop and phone screens.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run on your computer
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open <http://localhost:5173/>. The same six pages are at `/pages/returns/`, `/pages/dinner/`, `/pages/library/`, `/pages/booking/`, `/pages/schedule/` and `/pages/practice/` (keep the `/` at the end).
+
+## How it is put online
+
+Every upload to the `main` branch builds the site and publishes it with GitHub Pages (see `.github/workflows/deploy.yml`).
