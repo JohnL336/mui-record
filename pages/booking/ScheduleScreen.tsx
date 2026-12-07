@@ -41,8 +41,9 @@ function ScheduleScreen({ onWaitlist, yogaBooked, onToggleWaitlist, onBookYoga }
   return (
     <Box sx={{ maxWidth: 1100, mx: 'auto', px: 0, py: 4 }}>
       <Typography variant="h4" component="h1" sx={{ fontWeight: 700, fontSize: { xs: '1.5rem', sm: '2rem' } }}>
-        {schedule.date}
+        {schedule.date} {schedule.year}
       </Typography>
+      <Typography sx={{ color: 'text.secondary' }}>Class schedule · 2 classes after work</Typography>
       <Stack direction="row" spacing={1} sx={{ mt: 2, mb: 3, flexWrap: 'wrap', rowGap: 1, '& > *': { ml: '0 !important', mr: 1 } }}>
         <Chip label={schedule.timeFilter} sx={{ bgcolor: '#e3f2fd', color: 'primary.main', fontWeight: 500 }} />
         <Chip label={`${studio.location} location, ${studio.address}`} sx={{ fontWeight: 500 }} />

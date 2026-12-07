@@ -27,7 +27,7 @@ function ItemSummary({ item }: { item: (typeof items)[number] }) {
           {item.name}
         </Typography>
         <Typography component="span" sx={{ color: 'text.secondary' }}>
-          Size {item.size}
+          {item.color} · Size {item.size}
         </Typography>
       </Box>
       <Typography component="span" sx={{ fontWeight: 700 }}>

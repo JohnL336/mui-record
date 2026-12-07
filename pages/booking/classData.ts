@@ -10,10 +10,12 @@ export const studio = {
 export const member = {
   name: 'Jamie',
   status: 'Member',
+  email: 'jamie@example.com',
 };
 
 export const schedule = {
   date: 'Thursday 10 December',
+  year: '2026',
   timeFilter: 'After work: from 5 p.m.',
   membershipNote: 'Both classes are included in your membership.',
 };
@@ -43,6 +45,9 @@ export const yoga = {
   cancelling: 'Free until 4:30 p.m. on Thursday. After that, the class counts as used.',
   cancelShort: 'Free cancellation until 4:30 p.m. on Thursday.',
   bring: 'Water. Mats are provided.',
+  about: 'A calm flow with stretching and breathing. Suitable for beginners.',
+  arrive: 'By 6:20 p.m., 10 minutes before class.',
+  bookingNumber: 'NS-3917',
 };
 
 // Details shown both in the booking panel and on the confirmation screen.

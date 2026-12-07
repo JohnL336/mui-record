@@ -7,7 +7,7 @@ import Paper from '@mui/material/Paper';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import BookCard from './BookCard';
-import { readyBooks } from './books';
+import { cardNumber, readyBooks, today, waitingBook } from './books';
 import PickupDialog from './PickupDialog';
 
 function App() {
@@ -24,11 +24,19 @@ function App() {
         sx={{ bgcolor: 'background.paper', borderBottom: 1, borderColor: 'divider' }}
       >
         <Toolbar disableGutters sx={{ minHeight: { xs: 62 }, px: 4, py: 2, alignItems: 'flex-start' }}>
-          <Typography variant="h3" component="div" sx={{ flexGrow: 1 }}>
+          <Typography variant="h3" component="div" sx={{ flexGrow: 1, whiteSpace: 'nowrap' }}>
             City Library
           </Typography>
-          <Typography>
+          <Typography sx={{ textAlign: 'right' }}>
             Signed in as <strong>Alex</strong>
+            {/* On a phone the card number moves to its own line. */}
+            <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
+              {' '}
+              ·{' '}
+            </Box>
+            <Box component="span" sx={{ display: { xs: 'block', sm: 'inline' } }}>
+              {cardNumber}
+            </Box>
           </Typography>
         </Toolbar>
       </AppBar>
@@ -39,12 +47,15 @@ function App() {
         sx={{ maxWidth: 1164, p: { xs: 4 }, display: 'flex', flexDirection: 'column', gap: 2 }}
       >
         <Typography variant="h1">My reservations</Typography>
+        <Typography color="text.secondary">Today is {today}</Typography>
 
         <Paper elevation={0} sx={{ bgcolor: 'library.bannerBg', color: 'library.bannerText', borderRadius: '8px', px: 3, py: 2 }}>
           <Typography sx={{ fontSize: 18, fontWeight: 700 }}>
-            Next deadline: The Hobbit, tomorrow (Friday) at 6 p.m., Central Library.
+            Next deadline: The Hobbit, tomorrow (Friday 11 December) at 6 p.m., Central Library.
           </Typography>
-          <Typography variant="body2">Bring your library card to collect any book.</Typography>
+          <Typography variant="body2">
+            Bring your library card to collect any book. A book not collected in time goes to the next reader.
+          </Typography>
         </Paper>
 
         <Typography variant="h2" sx={{ mt: 2 }}>
@@ -56,6 +67,8 @@ function App() {
           <BookCard
             key={book.title}
             title={book.title}
+            author={book.author}
+            info={`Reservation ${book.reservation}`}
             status={book.status}
             library={book.library.name}
             dateLabel="Collect by"
@@ -79,7 +92,9 @@ function App() {
           Waiting (1)
         </Typography>
         <BookCard
-          title="A Wrinkle in Time"
+          title={waitingBook.title}
+          author={waitingBook.author}
+          info={`Reservation ${waitingBook.reservation} · reserved ${waitingBook.reserved}`}
           status="hold"
           library="Not confirmed yet"
           dateLabel="Pickup date"
@@ -87,7 +102,7 @@ function App() {
           action={
             <Box>
               <Typography variant="caption" color="text.secondary">
-                Nothing to do yet.
+                {waitingBook.queue}. We email you when it is ready.
               </Typography>
             </Box>
           }

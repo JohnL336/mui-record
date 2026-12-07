@@ -32,6 +32,8 @@ function BookingDialog({ open, onClose, onConfirm }: Props) {
         <SpotsChip warning label={`${yoga.spotsLeft} spots left`} />
         <Stack sx={{ mt: 2, mb: 2 }}>
           <YogaDetails />
+          <Detail label="About">{yoga.about}</Detail>
+          <Detail label="Arrive">{yoga.arrive}</Detail>
           <Detail label="Cost">
             <strong>£0</strong>
             {yoga.cost.replace('£0', '')}

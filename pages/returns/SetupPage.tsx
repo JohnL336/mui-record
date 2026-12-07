@@ -12,7 +12,7 @@ import Typography from '@mui/material/Typography';
 import BackLink from './BackLink';
 import DetailRows from './DetailRows';
 import ItemSummary from './ItemSummary';
-import { itemLabel, items, reasons, type ItemId } from './returnData';
+import { itemLabel, items, order, reasons, refund, type ItemId } from './returnData';
 
 type Props = {
   onBack: () => void;
@@ -91,6 +91,15 @@ function SetupPage({ onBack, onCreate }: Props) {
               { label: 'Reason', value: reason },
               { label: 'Method', value: 'Drop-off with a QR code' },
               { label: 'Return cost', value: 'Free', bold: true },
+              // The refund and dates are only known for the jacket-only return.
+              ...(onlyJacket
+                ? [
+                    { label: 'Refund', value: refund.amount, bold: true },
+                    { label: 'Refund to', value: refund.to },
+                    { label: 'When', value: refund.when },
+                    { label: 'Drop off by', value: order.returnBy },
+                  ]
+                : []),
             ]}
           />
           {onlyJacket ? (

@@ -5,14 +5,17 @@ import Chip from '@mui/material/Chip';
 import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
 import ItemSummary from './ItemSummary';
-import { items } from './returnData';
+import { items, order } from './returnData';
 
 function OrderPage({ onReturn }: { onReturn: () => void }) {
   return (
     <>
       <Box>
         <Typography variant="h1">Order #1042</Typography>
-        <Typography sx={{ color: 'text.secondary' }}>Delivered · 2 items</Typography>
+        <Typography sx={{ color: 'text.secondary' }}>
+          Ordered {order.ordered} · Delivered {order.delivered} · 2 items · Total {order.total}
+        </Typography>
+        <Typography sx={{ fontWeight: 700 }}>Return by {order.returnBy}.</Typography>
       </Box>
 
       <Card sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>

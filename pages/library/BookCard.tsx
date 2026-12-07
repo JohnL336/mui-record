@@ -25,6 +25,9 @@ function Field({ label, value }: { label: string; value: string }) {
 
 interface BookCardProps {
   title: string;
+  author: string;
+  // A short extra line, such as the reservation number.
+  info: string;
   status: BookStatus;
   library: string;
   dateLabel: string;
@@ -32,7 +35,7 @@ interface BookCardProps {
   action: ReactNode;
 }
 
-function BookCard({ title, status, library, dateLabel, date, action }: BookCardProps) {
+function BookCard({ title, author, info, status, library, dateLabel, date, action }: BookCardProps) {
   const style = statusStyles[status];
 
   return (
@@ -53,6 +56,10 @@ function BookCard({ title, status, library, dateLabel, date, action }: BookCardP
     >
       <Box>
         <Typography variant="h3">{title}</Typography>
+        <Typography variant="body2">{author}</Typography>
+        <Typography variant="caption" component="div" color="text.secondary">
+          {info}
+        </Typography>
         <Chip
           label={style.chip}
           sx={{ mt: 1, display: 'inline-flex', bgcolor: `library.${style.color}Bg`, color: `library.${style.color}Text` }}

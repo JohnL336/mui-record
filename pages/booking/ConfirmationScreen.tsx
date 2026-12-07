@@ -5,7 +5,8 @@ import Card from '@mui/material/Card';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { yoga } from './classData';
+import { member, studio, yoga } from './classData';
+import Detail from './Detail';
 import YogaDetails from './YogaDetails';
 
 function ConfirmationScreen({ onBack }: { onBack: () => void }) {
@@ -16,12 +17,18 @@ function ConfirmationScreen({ onBack }: { onBack: () => void }) {
       </Link>
       <Card variant="outlined" sx={{ p: { xs: 2, sm: 4 } }}>
         <Alert severity="success" icon={false} sx={{ fontWeight: 700, mb: 2 }}>
-          Booking confirmed. We emailed you the details.
+          Booking confirmed. We emailed the details to {member.email}.
         </Alert>
         <Typography variant="h4" component="h1" sx={{ fontWeight: 700, fontSize: { xs: '1.5rem', sm: '2rem' }, mb: 2 }}>
           You're booked into {yoga.name}
         </Typography>
         <YogaDetails />
+        <Detail label="Studio">{studio.name}</Detail>
+        <Detail label="Arrive">{yoga.arrive}</Detail>
+        <Detail label="Bring">{yoga.bring}</Detail>
+        <Detail label="Booking no.">
+          <strong>{yoga.bookingNumber}</strong>
+        </Detail>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 2 }}>
           <Button variant="contained" size="large" disableElevation>
             Add to calendar

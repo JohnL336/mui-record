@@ -17,7 +17,7 @@ const steps = [
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <>
-      <Box sx={{ display: 'grid', gridTemplateColumns: '90px 1fr', columnGap: 2, py: '12px' }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: '100px 1fr', columnGap: 2, py: '12px' }}>
         <Typography color="text.secondary">{label}</Typography>
         <Typography component="div">{children}</Typography>
       </Box>
@@ -37,9 +37,10 @@ function PickupDialog({ book, open, onClose }: PickupDialogProps) {
     // MUI's Dialog already closes on Escape and on a click outside it.
     <Dialog open={open} onClose={onClose} fullWidth maxWidth={false} aria-labelledby="pickup-title">
       <Typography color="text.secondary">Pickup instructions</Typography>
-      <Typography id="pickup-title" variant="h4" component="h2" sx={{ mb: 2 }}>
+      <Typography id="pickup-title" variant="h4" component="h2">
         {book.title}
       </Typography>
+      <Typography sx={{ mb: 2 }}>{book.author}</Typography>
 
       <Row label="Collect by">
         <strong>{book.deadline}</strong>
@@ -48,6 +49,11 @@ function PickupDialog({ book, open, onClose }: PickupDialogProps) {
         <strong>{book.library.name}</strong>
         <br />
         {book.library.address}
+        <br />
+        Open {book.library.hours}
+      </Row>
+      <Row label="Reservation">
+        <strong>{book.reservation}</strong>
       </Row>
       <Row label="Bring">
         <strong>Your library card</strong>. It is required for pickup.
@@ -62,8 +68,8 @@ function PickupDialog({ book, open, onClose }: PickupDialogProps) {
       </List>
 
       <Box sx={{ display: 'flex', gap: '12px' }}>
-        {/* Placeholder: no directions yet. The narrow width wraps the text onto two lines, as in the design. */}
-        <Button variant="contained" sx={{ width: 135, px: '24px' }}>
+        {/* Placeholder: no directions yet. */}
+        <Button variant="contained" sx={{ px: '24px' }}>
           Get directions
         </Button>
         <Button variant="outlined" onClick={onClose}>

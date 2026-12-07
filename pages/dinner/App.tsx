@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -9,26 +10,40 @@ import FormLabel from '@mui/material/FormLabel';
 import NativeSelect from '@mui/material/NativeSelect';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import Typography from '@mui/material/Typography';
+import { billLine, type BillDetails } from './billDetails';
 import ReviewDialog from './ReviewDialog';
-import { calculateSplit, money, tipOptions, type TipPayer } from './split';
+import { calculateSplit, money, people, tipOptions, type TipPayer } from './split';
 import SplitTable from './SplitTable';
 
 // A field with its label above it.
 const fieldStyle = { gap: '6px' };
 
+// One chevron, centred, with the same space on its right as the text has on its left.
+const selectStyle = {
+  '& select.MuiNativeSelect-select': { height: '100%', pl: '14px', pr: '48px' },
+  '& .MuiNativeSelect-icon': { right: '14px', top: 'calc(50% - 12px)' },
+};
+
 function App() {
+  // Invented practice data.
+  const [details, setDetails] = useState<BillDetails>({
+    name: 'Dinner at Olive Corner',
+    date: '2026-12-04',
+    paidBy: 'Sam',
+  });
   const [bill, setBill] = useState('80');
   const [tip, setTip] = useState('16');
   const [payer, setPayer] = useState<TipPayer>('Sam');
   const [reviewing, setReviewing] = useState(false);
-  const [savedTotal, setSavedTotal] = useState<number | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
 
   const split = calculateSplit(bill, tip, payer);
+  const complete = details.name.trim() !== '' && details.date !== '';
 
   // Any change to a value hides the "saved" message.
   function change<T>(setValue: (value: T) => void, value: T) {
     setValue(value);
-    setSavedTotal(null);
+    setSaved(null);
   }
 
   return (
@@ -42,14 +57,52 @@ function App() {
         <Typography sx={{ color: 'text.secondary' }}>Group: Sam, Maya, Leo and Nina</Typography>
       </Box>
 
-      {savedTotal !== null && (
+      {saved !== null && (
         <Alert severity="success" icon={false}>
-          Split saved. Total recorded: {money(savedTotal)}.
+          {saved}
         </Alert>
       )}
 
       <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 3 }}>
         <Card sx={{ flex: '1 1 360px', minWidth: 0 }}>
+          <FormControl sx={fieldStyle}>
+            <FormLabel htmlFor="name">Bill name</FormLabel>
+            <OutlinedInput
+              id="name"
+              notched={false}
+              value={details.name}
+              onChange={(event) => change(setDetails, { ...details, name: event.target.value })}
+            />
+          </FormControl>
+
+          <FormControl sx={fieldStyle}>
+            <FormLabel htmlFor="date">Date of dinner</FormLabel>
+            <OutlinedInput
+              id="date"
+              type="date"
+              notched={false}
+              value={details.date}
+              onChange={(event) => change(setDetails, { ...details, date: event.target.value })}
+            />
+          </FormControl>
+
+          <FormControl sx={fieldStyle}>
+            <FormLabel htmlFor="paid-by">Who paid the restaurant?</FormLabel>
+            <NativeSelect
+              value={details.paidBy}
+              onChange={(event) => change(setDetails, { ...details, paidBy: event.target.value })}
+              input={<OutlinedInput id="paid-by" notched={false} />}
+              IconComponent={KeyboardArrowDownIcon}
+              sx={selectStyle}
+            >
+              {people.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </NativeSelect>
+          </FormControl>
+
           <FormControl sx={fieldStyle}>
             <FormLabel htmlFor="bill">Dinner bill ($)</FormLabel>
             <OutlinedInput
@@ -81,9 +134,8 @@ function App() {
               value={payer}
               onChange={(event) => change(setPayer, event.target.value as TipPayer)}
               input={<OutlinedInput id="payer" notched={false} />}
-              // Use the browser's own small arrow, as in the design.
-              IconComponent={() => null}
-              sx={{ '& select.MuiNativeSelect-select': { appearance: 'auto', height: '100%', pl: '14px', pr: '6px' } }}
+              IconComponent={KeyboardArrowDownIcon}
+              sx={selectStyle}
             >
               {tipOptions.map((option) => (
                 <option key={option} value={option}>
@@ -93,20 +145,22 @@ function App() {
             </NativeSelect>
           </FormControl>
 
-          {split ? (
+          {split && complete ? (
             <Button variant="contained" sx={{ alignSelf: 'flex-start' }} onClick={() => setReviewing(true)}>
               Review split
             </Button>
           ) : (
             <Typography role="alert" color="error">
-              Enter a bill above $0 and a tip of $0 or more, using numbers only.
+              {split
+                ? 'Enter a bill name and the date of the dinner.'
+                : 'Enter a bill above $0 and a tip of $0 or more, using numbers only.'}
             </Typography>
           )}
         </Card>
 
         <Card sx={{ flex: '1.4 1 480px', minWidth: 0 }}>
           <Typography variant="h2">What everyone owes</Typography>
-          <SplitTable split={split} payer={payer} />
+          <SplitTable split={split} payer={payer} details={details} />
         </Card>
       </Box>
 
@@ -114,11 +168,12 @@ function App() {
         open={reviewing}
         split={split}
         payer={payer}
+        details={details}
         onEdit={() => setReviewing(false)}
         onSave={() => {
           // Placeholder only: nothing is stored.
           setReviewing(false);
-          setSavedTotal(split?.total ?? null);
+          setSaved(`Split saved: ${billLine(details)}. Total recorded: ${money(split?.total)}.`);
         }}
       />
     </Container>

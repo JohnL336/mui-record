@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import Typography from '@mui/material/Typography';
 import DetailRows from './DetailRows';
-import { itemLabel, items } from './returnData';
+import { dropOffPoint, itemLabel, items, order, refund, returnNumber } from './returnData';
 import SampleCode from './SampleCode';
 
 const steps = [
@@ -25,7 +25,12 @@ function DropOffPage({ reason, onBack }: { reason: string; onBack: () => void })
         Return created for your jacket. Keep your sneakers: they are not part of this return.
       </Alert>
 
-      <Typography variant="h1">Next: drop off your jacket</Typography>
+      <Box>
+        <Typography variant="h1">Next: drop off your jacket</Typography>
+        <Typography sx={{ color: 'text.secondary' }}>
+          Return {returnNumber} · Order #1042 · Drop off by {order.returnBy}
+        </Typography>
+      </Box>
 
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'minmax(0, 1fr) minmax(0, 1.175fr)' }, alignItems: 'start', gap: '20px' }}>
         <Card component="section" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
@@ -57,6 +62,9 @@ function DropOffPage({ reason, onBack }: { reason: string; onBack: () => void })
                 { label: 'Item', value: itemLabel(items[0]) },
                 { label: 'Reason', value: reason },
                 { label: 'Cost', value: 'Free' },
+                { label: 'Refund', value: `${refund.amount} to ${refund.to.toLowerCase()}` },
+                { label: 'When', value: refund.when },
+                { label: 'Nearest point', value: dropOffPoint },
               ]}
             />
           </Box>
