@@ -1,0 +1,37 @@
+Scenario
+Emma booked a return flight from Lisbon to Berlin.
+Her itinerary:
+
+* Outbound: March 12, 09:30.
+* Return: March 18, 18:45.
+* Airline: EuroFly.
+* Ticket type: Standard.
+* One checked bag included.
+
+Emma discovers that she needs to return one day earlier, on March 17.
+The airline allows date changes, but:
+
+* The original ticket has a €35 change fee.
+* Any fare difference must be paid.
+* The outbound flight cannot be changed.
+* The new return flight has two available options:
+   * 11:20 — €25 more expensive.
+   * 20:10 — €10 cheaper.
+
+Emma wants to understand the total cost before confirming the change.
+Your task
+Design a flight modification experience that allows Emma to compare alternatives and change only the return flight.
+Consider:
+
+* How to distinguish the original and proposed itineraries.
+* How to communicate change fees and fare differences.
+* How to display the final price.
+* How to prevent accidental modification of the outbound flight.
+* What happens if the selected fare becomes unavailable.
+
+Deliverable
+Up to three desktop frames:
+
+1. Existing booking.
+2. Flight alternatives and price comparison.
+3. Change review and confirmation.

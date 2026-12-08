@@ -1,0 +1,52 @@
+THEME
+- Roboto font (load it), base text 16px, line height 1.5
+- Primary #1565c0, page background #f5f5f5, text #212121,
+  secondary text #616161
+- Buttons: sentence case (no uppercase), weight 500, 15px, at least
+  44px high, radius 4px
+- Cards radius 8px, white, no shadow. Status chips radius 16px, 14px
+- Put colours and sizes in the MUI theme, and use MUI components
+
+LAYOUT
+- White top bar with bottom border #e0e0e0: "City Library" (bold 20px)
+  left, "Signed in as Alex" right
+- Content centred, max width about 1160px including 32px padding,
+  16px gaps
+- H1 "My reservations", 32px
+- Banner, background #fff4e5, text #5f3200:
+  bold 18px "Next deadline: The Hobbit, tomorrow (Friday) at 6 p.m.,
+  Central Library." then 15px "Bring your library card to collect any
+  book."
+- H2 "Ready for pickup (2)", 22px, then "Earliest deadline first. The
+  books are at two different libraries."
+- Two book cards, then H2 "Waiting (1)" and one card
+
+CARDS: padding 20px 24px, four aligned columns: title (20px) with chip;
+"Pick up from" with bold library; date label with bold date; action
+(200px wide)
+1. The Hobbit | chip "Ready · due first" (#fff4e5, text #7a4100) |
+   Central Library | "Collect by": Tomorrow, Friday, 6 p.m. |
+   filled button "Pickup instructions" | border 2px solid #8a4b00
+2. The Secret Garden | chip "Ready for pickup" (#e8f5e9, #1b5e20) |
+   West Branch | "Collect by": Monday, 5 p.m. |
+   outlined button "Pickup instructions" | border 1px solid #e0e0e0
+3. A Wrinkle in Time | chip "On hold: not ready" (#eeeeee, #424242) |
+   Not confirmed yet | "Pickup date": No pickup date yet |
+   text "Nothing to do yet." | border 1px dashed #9e9e9e
+
+POPUP (MUI Dialog, one per ready book)
+- Centred, max width 520px, radius 8px, padding 28px 32px, backdrop
+  black at 50%
+- Small grey "Pickup instructions", then the book title, 28px
+- Rows with dividers:
+  Collect by: the book's deadline (bold)
+  Library: name (bold) and address. Central Library, 1 Market Square.
+  West Branch, 48 West Road
+  Bring: "Your library card" (bold). "It is required for pickup."
+- Numbered steps: "Go to the holds shelf beside the front desk." /
+  "Find your reservation under your name." / "Check it out at the desk
+  with your library card."
+- Buttons aligned LEFT, 12px apart: filled "Get directions" first,
+  then outlined "Close"
+- Escape and clicking outside also close it
+- "Get directions" is a placeholder; tell me it doesn't work yet

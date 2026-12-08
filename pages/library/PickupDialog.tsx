@@ -18,7 +18,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <>
       <Box sx={{ display: 'grid', gridTemplateColumns: '100px 1fr', columnGap: 2, py: '12px' }}>
-        <Typography color="text.secondary">{label}</Typography>
+        <Typography color="textSecondary">{label}</Typography>
         <Typography component="div">{children}</Typography>
       </Box>
       <Divider />
@@ -36,7 +36,7 @@ function PickupDialog({ book, open, onClose }: PickupDialogProps) {
   return (
     // MUI's Dialog already closes on Escape and on a click outside it.
     <Dialog open={open} onClose={onClose} fullWidth maxWidth={false} aria-labelledby="pickup-title">
-      <Typography color="text.secondary">Pickup instructions</Typography>
+      <Typography color="textSecondary">Pickup instructions</Typography>
       <Typography id="pickup-title" variant="h4" component="h2">
         {book.title}
       </Typography>

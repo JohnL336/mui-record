@@ -3,6 +3,9 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
 import DetailRows from './DetailRows';
 import { dropOffPoint, itemLabel, items, order, refund, returnNumber } from './returnData';
@@ -25,15 +28,17 @@ function DropOffPage({ reason, onBack }: { reason: string; onBack: () => void })
         Return created for your jacket. Keep your sneakers: they are not part of this return.
       </Alert>
 
-      <Box>
-        <Typography variant="h1">Next: drop off your jacket</Typography>
+      <Paper variant="hero">
+        <Typography variant="h1" sx={{ mb: 2 }}>
+          Next: drop off your jacket
+        </Typography>
         <Typography sx={{ color: 'text.secondary' }}>
           Return {returnNumber} · Order #1042 · Drop off by {order.returnBy}
         </Typography>
-      </Box>
+      </Paper>
 
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'minmax(0, 1fr) minmax(0, 1.175fr)' }, alignItems: 'start', gap: '20px' }}>
-        <Card component="section" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) minmax(0, 1.175fr)' }, alignItems: 'start', gap: '20px' }}>
+        <Card component="section" variant="lime" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
           <Typography variant="h2">Get the code on your phone</Typography>
           <SampleCode />
           <Typography>
@@ -49,13 +54,13 @@ function DropOffPage({ reason, onBack }: { reason: string; onBack: () => void })
           </Box>
         </Card>
 
-        <Card component="section" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
+        <Card component="section" variant="dark" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
           <Typography variant="h2">At drop-off</Typography>
-          <Box component="ol" sx={{ m: 0, pl: '21px', display: 'flex', flexDirection: 'column', gap: '10px', '& li': { display: 'list-item' } }}>
+          <List component="ol" disablePadding sx={{ listStyleType: 'decimal', pl: '21px' }}>
             {steps.map((step) => (
-              <li key={step}>{step}</li>
+              <ListItem key={step}>{step}</ListItem>
             ))}
-          </Box>
+          </List>
           <Box sx={{ alignSelf: 'stretch' }}>
             <DetailRows
               rows={[

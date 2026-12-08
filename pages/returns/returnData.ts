@@ -6,6 +6,11 @@ export const items: { id: ItemId; name: string; color: string; size: string; pri
   { id: 'sneakers', name: 'Sneakers', color: 'White', size: '9', price: '$65.00' },
 ];
 
+// The photos are in the folder public/returns-photos.
+export function itemPhoto(id: ItemId) {
+  return `${import.meta.env.BASE_URL}returns-photos/${id}.jpg`;
+}
+
 export const order = {
   ordered: '28 November 2026',
   delivered: '2 December 2026',

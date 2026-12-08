@@ -6,6 +6,7 @@ import Card from '@mui/material/Card';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import FormGroup from '@mui/material/FormGroup';
+import Paper from '@mui/material/Paper';
 import Radio from '@mui/material/Radio';
 import RadioGroup from '@mui/material/RadioGroup';
 import Typography from '@mui/material/Typography';
@@ -31,12 +32,12 @@ function SetupPage({ onBack, onCreate }: Props) {
 
   return (
     <>
-      <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 1 }}>
+      <Paper variant="hero" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 1.5 }}>
         <BackLink onClick={onBack} />
         <Typography variant="h1">Return items from order #1042</Typography>
-      </Box>
+      </Paper>
 
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'minmax(0, 1.4fr) minmax(0, 1fr)' }, alignItems: 'start', gap: '20px' }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1.4fr) minmax(0, 1fr)' }, alignItems: 'start', gap: '20px' }}>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <Card component="section">
             <Typography variant="h3" component="h2" id="what-heading" sx={{ mb: 2 }}>
@@ -82,7 +83,7 @@ function SetupPage({ onBack, onCreate }: Props) {
           </Card>
         </Box>
 
-        <Card component="section" sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <Card component="section" variant="lime" sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <Typography variant="h2">Check your return</Typography>
           <DetailRows
             rows={[

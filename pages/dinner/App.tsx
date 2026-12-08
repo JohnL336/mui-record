@@ -20,8 +20,8 @@ const fieldStyle = { gap: '6px' };
 
 // One chevron, centred, with the same space on its right as the text has on its left.
 const selectStyle = {
-  '& select.MuiNativeSelect-select': { height: '100%', pl: '14px', pr: '48px' },
-  '& .MuiNativeSelect-icon': { right: '14px', top: 'calc(50% - 12px)' },
+  '& select.MuiNativeSelect-select': { height: '100%', pl: '18px', pr: '48px', borderRadius: '18px' },
+  '& .MuiNativeSelect-icon': { right: '18px', top: 'calc(50% - 12px)' },
 };
 
 function App() {
@@ -50,11 +50,19 @@ function App() {
     <Container
       component="main"
       maxWidth={false}
-      sx={{ maxWidth: 1164, p: { xs: 4 }, display: 'flex', flexDirection: 'column', gap: '20px' }}
+      sx={{ maxWidth: 1164, p: { xs: 1.5, sm: 4 }, display: 'flex', flexDirection: 'column', gap: '20px' }}
     >
-      <Box component="header">
-        <Typography variant="h1">Split a dinner bill</Typography>
+      <Box component="header" sx={{ px: 1, pt: { xs: 1, sm: 0 } }}>
         <Typography sx={{ color: 'text.secondary' }}>Group: Sam, Maya, Leo and Nina</Typography>
+        <Typography variant="h1">
+          <Box component="strong" sx={{ fontWeight: 800 }}>
+            Split
+          </Box>{' '}
+          a dinner{' '}
+          <Box component="strong" sx={{ fontWeight: 800 }}>
+            bill
+          </Box>
+        </Typography>
       </Box>
 
       {saved !== null && (
@@ -64,7 +72,7 @@ function App() {
       )}
 
       <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 3 }}>
-        <Card sx={{ flex: '1 1 360px', minWidth: 0 }}>
+        <Card sx={{ flex: '1 1 360px', minWidth: 0, bgcolor: 'dinnerTints.lavender' }}>
           <FormControl sx={fieldStyle}>
             <FormLabel htmlFor="name">Bill name</FormLabel>
             <OutlinedInput
@@ -146,7 +154,7 @@ function App() {
           </FormControl>
 
           {split && complete ? (
-            <Button variant="contained" sx={{ alignSelf: 'flex-start' }} onClick={() => setReviewing(true)}>
+            <Button variant="contained" fullWidth sx={{ mt: 1 }} onClick={() => setReviewing(true)}>
               Review split
             </Button>
           ) : (
@@ -158,7 +166,8 @@ function App() {
           )}
         </Card>
 
-        <Card sx={{ flex: '1.4 1 480px', minWidth: 0 }}>
+        {/* A thin outline keeps this white card visible on the white page. */}
+        <Card sx={{ flex: '1.4 1 480px', minWidth: 0, border: 1, borderColor: 'divider' }}>
           <Typography variant="h2">What everyone owes</Typography>
           <SplitTable split={split} payer={payer} details={details} />
         </Card>

@@ -1,0 +1,54 @@
+THEME
+- Roboto font (load it), base 16px, line height 1.5
+- Primary #1565c0, page background #f5f5f5, text #212121, secondary
+  text #616161
+- Buttons: sentence case, weight 500, 15px, at least 44px high, radius 4px
+- Cards: white, 1px border #e0e0e0, radius 8px, padding 24px, 16px gaps,
+  no shadow
+- Put these in the MUI theme and use MUI components
+
+LAYOUT
+- No top bar. Content centred, max width about 1160px including 32px
+  padding, 20px gaps
+- H1 "Split a dinner bill" 32px, grey "Group: Sam, Maya, Leo and Nina"
+- Two columns, 24px gap, top aligned: form (flex 1, basis 360px) and
+  breakdown (flex 1.4, basis 480px)
+
+FORM
+- "Dinner bill ($)", default 80, then grey 14px "Split equally between
+  all 4 people."
+- "Tip ($)", default 16
+- Dropdown "Who covers the tip?": Sam (default), Maya, Leo, Nina,
+  Split equally
+- Labels above fields, weight 500; fields 52px high, 18px text,
+  border #8a8a8a
+- Filled button "Review split", left aligned
+
+BREAKDOWN, heading "What everyone owes" 22px
+- Table: Person | Bill share | Tip | Owes. Numbers right aligned, row
+  dividers, "Owes" bold 20px
+- Bold 20px "Total" row
+- Grey 14px: "Bill $80.00 + tip $16.00. Sam covers the full tip."
+  (or "The tip is split equally.")
+
+CALCULATION
+- Update as I type. Work in whole cents
+- Bill split equally between 4; tip goes to the chosen person or is
+  split equally
+- Spare cents go one each in this order: Sam, Maya, Leo, Nina
+- Show amounts as $0.00
+- Valid: bill above 0, tip 0 or more, numbers with up to 2 decimals.
+  Otherwise show dashes, hide "Review split", and show in red: "Enter a
+  bill above $0 and a tip of $0 or more, using numbers only."
+- Defaults must give Sam $36.00, Maya, Leo and Nina $20.00 each,
+  total $96.00
+
+REVIEW POPUP (MUI Dialog)
+- Centred, max width 600px, backdrop black at 50%
+- Title "Review before saving" 28px, then the same table, total and note
+- Buttons aligned LEFT, 12px apart: filled "Save split", outlined "Edit"
+- Edit, Escape and clicking outside close it and keep the values
+- Save split closes it and shows a green message above the columns:
+  "Split saved. Total recorded: $96.00." (use the real total). Hide it
+  if any value changes
+- Saving is a placeholder only: nothing is stored

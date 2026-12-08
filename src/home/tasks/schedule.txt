@@ -1,0 +1,26 @@
+PURPOSE
+This is the unsolved "before" state of a UX exercise. I will design the
+solution later, so do not improve or solve it.
+
+SCENARIO
+Jamie opens a fitness studio's website on a laptop to find a class after
+work on Thursday. Jamie is signed in, and their membership covers both
+classes.
+
+BUILD
+One schedule page for Thursday with:
+- Studio name in a top bar, showing Jamie as signed in
+- Pilates, 6:00 p.m., full, waitlist available
+- Yoga, 6:30 p.m., 2 spots left
+
+For each class, show only the name, time and availability as a plain,
+unstyled list using default MUI components.
+
+DATA FOR LATER
+Put the class data in one separate file. Include invented values for
+duration, instructor, studio location, level and cancellation policy, but
+do not show them on the page yet. Mark them as invented in a comment.
+
+DO NOT BUILD
+Booking, waitlist, comparison or confirmation screens, or any buttons
+that complete these actions.

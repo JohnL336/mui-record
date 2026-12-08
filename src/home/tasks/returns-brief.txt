@@ -1,0 +1,16 @@
+Scenario
+Taylor is signed in to an online store. Order #1042 has been delivered with two items: a jacket (size L, $80) and sneakers (size 9, $65).
+Taylor wants to return only the jacket and keep the sneakers. The return is free, by drop-off with a QR code.
+Your task
+Design a return flow that allows Taylor to:
+
+* Choose which item to return and give a reason.
+* Check what is returned, what is kept and what it costs before creating the return.
+* Get the QR code on their phone.
+* Understand what to do at the drop-off point.
+Deliverable
+Up to three desktop frames:
+
+1. Order overview.
+2. Return setup and check.
+3. Confirmation and drop-off instructions.

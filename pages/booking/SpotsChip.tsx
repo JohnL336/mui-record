@@ -1,6 +1,6 @@
 import Chip from '@mui/material/Chip';
 
-// The small availability label. "warning" is the orange one for classes that are nearly full.
+// The small availability label. "warning" is the amber one for classes that are nearly full.
 function SpotsChip({ label, warning = false }: { label: string; warning?: boolean }) {
   return (
     <Chip
@@ -10,7 +10,8 @@ function SpotsChip({ label, warning = false }: { label: string; warning?: boolea
         fontWeight: 500,
         width: 'fit-content',
         justifySelf: 'start',
-        ...(warning && { bgcolor: '#fff3e0', color: '#8a4b00' }),
+        bgcolor: warning ? 'warning.light' : '#eeeee8',
+        color: warning ? 'warning.main' : 'text.primary',
       }}
     />
   );

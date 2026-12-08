@@ -1,0 +1,54 @@
+THEME
+- Roboto (load it), base 16px, line height 1.5
+- Primary #1565c0, page background #f5f5f5, text #212121, secondary
+  #616161
+- Buttons: sentence case, weight 500, 15px, at least 44px high, radius 4px
+- Cards: white, 1px border #e0e0e0, radius 8px, padding 24px, no shadow
+- Put these in the theme and use MUI components (Card, Checkbox,
+  RadioGroup, Button, Alert)
+
+ALL PAGES
+White top bar with bottom border: "Everyday Store" (bold 20px) left,
+"Signed in as Taylor" right. Content centred, max width about 1160px
+including 32px padding, 20px gaps.
+
+ITEMS
+Jacket, Size L, $80.00. Sneakers, Size 9, $65.00. Grey 72px square
+labelled "Photo" for each.
+
+PAGE 1: ORDER
+"Order #1042", "Delivered · 2 items". One card with both items, a divider
+between them, and a green chip "Eligible for free return" under each.
+Filled button "Return items", then grey "You choose which items on the
+next page."
+
+PAGE 2: SETUP AND CHECK
+Link "← Back to order". Title "Return items from order #1042".
+Two columns (about 1.4 to 1), top aligned.
+Left card 1: "1. What are you returning?", a checkbox row per item.
+Jacket starts ticked.
+Left card 2: "2. Why are you returning the jacket?" Radio choices: Too
+large (default), Too small, Not as described, Damaged, Changed my mind.
+Right card "Check your return", updating live, rows: Returning (bold),
+Keeping, Reason, Method "Drop-off with a QR code", Return cost "Free"
+(bold). Buttons left aligned: filled "Create return", outlined "Cancel".
+Unless only the jacket is ticked, hide both buttons and show a warning:
+"This prototype covers returning the jacket only. Select the jacket and
+leave the sneakers unticked."
+
+PAGE 3: CONFIRMATION
+Success alert: "Return created for your jacket. Keep your sneakers: they
+are not part of this return."
+Title "Next: drop off your jacket". Two columns.
+Left card "Get the code on your phone": a 220px QR-style placeholder
+clearly marked SAMPLE (not a real code), text "We can email it to
+taylor@example.com. Open the email on your phone.", filled button "Email
+me the code". After clicking: button reads "Email again" and show "Sent
+to taylor@example.com. Check your spam folder if it is missing."
+Right card "At drop-off", numbered: "Pack the jacket." / "Take the parcel
+to a drop-off point." / "Show the QR code on your phone to the staff." /
+"Keep the receipt they give you." Then rows Item "Jacket, size L",
+Reason (selected one), Cost "Free". Outlined button "Back to order".
+
+Email is simulated; tell me it doesn't really send. Opening the
+confirmation without creating a return should go to page 1.

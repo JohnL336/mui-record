@@ -1,0 +1,45 @@
+Scenario
+
+Olivia and James share a household budget.
+
+They have a joint monthly budget of €2,400.
+
+Their current expenses are:
+Category	Budget	Spent
+Rent	€1,000	€1,000
+Groceries	€450	€380
+Utilities	€250	€210
+Transport	€200	€160
+Entertainment	€200	€240
+Other	€300	€120
+
+James has just added a €90 grocery transaction.
+
+Olivia notices that the entertainment budget has already been exceeded.
+
+They have different permissions:
+- Both can add transactions.
+- Both can edit categories.
+- Only Olivia can change monthly budgets.
+- Transactions above €150 require confirmation from both users.
+- Either person can mark a transaction as disputed.
+James also accidentally categorizes a €60 restaurant payment as groceries.
+
+Your task
+
+Design a shared budgeting interface that helps both users understand their financial situation and resolve discrepancies.
+
+Consider:
+- How to communicate budget versus actual spending.
+- How to identify overspending.
+- How to handle transactions requiring joint confirmation.
+- How to correct miscategorized expenses.
+- How to distinguish disputed transactions from confirmed ones.
+- How to communicate different permissions without confusing users.
+Deliverable
+
+Up to four desktop frames:
+1. Household budget overview.
+2. Transaction details and correction.
+3. Joint approval or dispute resolution.
+4. Updated budget overview.

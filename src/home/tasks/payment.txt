@@ -1,0 +1,38 @@
+Scenario
+A company uses a cloud design platform with a subscription covering 10 employees.
+The monthly subscription costs €120.
+The latest payment failed because the company's bank card expired.
+The platform has the following rules:
+
+* Users have 7 days to resolve payment issues.
+* During this period, all features remain available.
+* After 7 days, editing and exporting are suspended.
+* Existing projects remain accessible in read-only mode.
+* Administrators can update payment information.
+* Only the account owner can change the subscription plan.
+
+The account owner is currently on vacation.
+Meanwhile:
+
+* The company administrator can access billing information.
+* The finance manager can update payment details.
+* One employee is trying to export an urgent project.
+
+Your task
+Design a payment recovery experience that accounts for different user roles and the consequences of an unresolved payment.
+Consider:
+
+* How to communicate payment failure and urgency.
+* What different roles can and cannot do.
+* How to distinguish billing permissions from subscription ownership.
+* How to communicate the upcoming restriction.
+* How to handle an employee attempting to export while the account is in a grace period.
+* How to confirm successful payment recovery.
+
+Deliverable
+Up to four desktop frames:
+
+1. Billing overview with payment failure.
+2. Payment recovery interface.
+3. Employee-facing restriction or warning state.
+4. Successful recovery confirmation.

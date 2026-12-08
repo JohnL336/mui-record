@@ -1,0 +1,39 @@
+Scenario
+
+Daniel signs up for an online learning platform to improve his data analysis skills.
+
+He wants to complete a learning path containing three courses:
+Course	Duration	Prerequisite
+Excel Fundamentals	4 hours	None
+SQL for Beginners	8 hours	None
+Data Visualization	6 hours	Excel Fundamentals and SQL
+
+Daniel can study 5 hours per week.
+
+He wants to finish the learning path within four weeks.
+
+The platform allows users to:
+- Rearrange courses.
+- Set weekly study goals.
+- Schedule individual study sessions.
+- Track course progress.
+- Receive reminders.
+However, Data Visualization cannot be started until both prerequisite courses are completed.
+
+Your task
+
+Design a learning planner that helps Daniel organize his studies realistically.
+
+Consider:
+- How to communicate dependencies.
+- How to display weekly workload.
+- How to distinguish scheduled sessions from estimated study time.
+- How to handle missed study sessions.
+- How to communicate whether the four-week goal is achievable.
+- How the plan should adapt if Daniel changes his weekly availability.
+Deliverable
+
+Up to three desktop frames:
+1. Learning path overview.
+2. Weekly learning planner.
+3. Progress and schedule adjustment.

@@ -1,0 +1,39 @@
+TOP BAR (all screens)
+"Northside Studio", "My bookings", "Signed in as Jamie · Member"
+
+SCREEN 1: SCHEDULE
+Heading "Thursday 10 December". Chips "After work: from 5 p.m." and
+"Riverside location, 12 Mill Lane".
+Two matching rows with aligned columns:
+- 6:00-6:50 p.m., Pilates, 50 min, All levels, Priya, Studio 1,
+  "Full · 3 on waitlist", button "Join waitlist"
+- 6:30-7:30 p.m., Yoga, 60 min, All levels, Sam, Studio 2,
+  "2 spots left", primary button "Book Yoga"
+Below: "Both classes are included in your membership."
+
+WAITLIST
+Join waitlist stays on the schedule and shows: "You are number 4 on the
+Pilates waitlist. This is not a booking. If a spot opens, we email you
+and you choose whether to take it. Pilates ends at 6:50 p.m. and
+overlaps Yoga, so accepting it would replace a Yoga booking."
+The button changes to "Leave waitlist".
+
+SCREEN 2: BOOKING (right-side Drawer over the schedule)
+Title "Book Yoga", "2 spots left".
+When: Thursday 10 December, 6:30-7:30 p.m.
+Where: Studio 2, Riverside, 12 Mill Lane
+Instructor: Sam, All levels
+Cost: £0, included in your membership
+Cancelling: Free until 4:30 p.m. on Thursday. After that, the class
+counts as used.
+Bring: Water. Mats are provided.
+Primary button "Confirm booking", a way to close the drawer, and the
+note "Your spot is not held until you confirm."
+
+SCREEN 3: CONFIRMATION
+Success message "Booking confirmed. We emailed you the details."
+Heading "You're booked into Yoga", then When, Where and Instructor.
+Buttons "Add to calendar" and "Get directions". The cancellation
+deadline, "Cancel booking" and "Back to schedule".
+Calendar, directions, email and cancel are placeholders only; label them
+as not working in this prototype.

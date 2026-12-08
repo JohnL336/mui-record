@@ -1,0 +1,27 @@
+Scenario
+Morgan uses an AI meeting assistant for work. After a team meeting, Morgan opens the dashboard to review the recording.
+The meeting lasted 52 minutes and involved five participants.
+The AI generated:
+
+* A meeting summary.
+* 8 action items assigned to different participants.
+* 3 unresolved questions.
+* A full searchable transcript.
+
+Morgan discovers that one action item has been incorrectly assigned to them. They also want to share the summary with an external consultant who wasn't part of the meeting.
+The company policy allows external sharing, but recordings and transcripts must remain internal.
+Your task
+Design an interface that allows Morgan to:
+
+* Review the meeting summary and action items.
+* Correct the incorrectly assigned task.
+* Share only the permitted information externally.
+* Understand exactly what information the external consultant will receive.
+
+Consider how to distinguish AI-generated information from verified information. Also consider what happens when someone edits an AI-generated action item.
+Deliverable
+Up to three desktop frames:
+
+1. Meeting overview.
+2. Action item editing.
+3. Sharing configuration and confirmation.

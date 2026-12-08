@@ -1,0 +1,35 @@
+Scenario
+
+Jordan manages expenses for a small design team.
+
+Three employees submitted expenses for a business trip:
+Employee	Expense	Amount
+Jordan	Hotel	€420
+Alex	Train	€85
+Morgan	Dinner	€120
+
+The company has the following reimbursement rules:
+- Hotel expenses above €350 require manager approval.
+- Meals above €100 require a receipt and explanation.
+- Transport expenses below €100 are automatically approved.
+- Duplicate submissions must be flagged.
+Jordan notices that Morgan submitted the same dinner receipt twice.
+
+Additionally, Alex's train expense has already been approved automatically, while the other expenses are still awaiting review.
+
+Your task
+
+Design an expense management interface that allows Jordan to review submissions, identify problems, and take appropriate action.
+
+Consider:
+- How to organize expenses by approval status.
+- How to distinguish pending, approved, rejected, and flagged expenses.
+- How to handle duplicate submissions.
+- What information should be visible in the overview versus the detailed review.
+- How to make bulk actions possible without accidentally approving problematic expenses.
+Deliverable
+
+Up to three desktop frames:
+1. Expense overview.
+2. Expense review and duplicate detection.
+3. Review summary and confirmation.

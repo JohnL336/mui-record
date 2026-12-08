@@ -1,0 +1,31 @@
+Scenario
+Taylor has a professional subscription to a cloud storage service.
+The subscription costs €18/month and renews on December 15.
+Taylor currently uses 180 GB of the available 500 GB.
+Taylor wants to cancel because they no longer need the premium features.
+However, the free plan only provides 100 GB of storage.
+The company allows users to:
+
+* Cancel immediately or at the end of the billing period.
+* Download their files before cancellation.
+* Downgrade to a free plan.
+* Pause their subscription for up to three months.
+
+If Taylor downgrades while using more than 100 GB, uploading and syncing new files will be suspended, but existing files won't immediately be deleted.
+Your task
+Design a cancellation experience that helps Taylor make an informed decision without creating unnecessary friction.
+Consider:
+
+* How to communicate the consequences of downgrading.
+* How to distinguish cancellation from pausing.
+* How to prevent accidental data loss.
+* How to communicate the effective cancellation date.
+* Whether the user should be offered alternatives before confirming.
+
+Avoid dark patterns and unnecessary retention tactics.
+Deliverable
+Up to three desktop frames:
+
+1. Subscription management.
+2. Cancellation decision.
+3. Confirmation and next steps.

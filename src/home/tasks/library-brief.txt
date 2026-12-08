@@ -1,0 +1,20 @@
+Scenario
+Alex is signed in to a city library website and has reserved three books:
+
+* The Hobbit, ready at Central Library, collect by tomorrow (Friday) at 6 p.m.
+* The Secret Garden, ready at West Branch, collect by Monday at 5 p.m.
+* A Wrinkle in Time, on hold and not ready, with no pickup date yet.
+
+The two ready books are at different libraries. A library card is required to collect any book.
+Your task
+Design a reservations page that allows Alex to:
+
+* See which book to collect first.
+* Tell ready books apart from books that are still waiting.
+* Check where to go, by when and what to bring.
+* Follow the pickup instructions for each ready book.
+Deliverable
+Up to two desktop frames:
+
+1. My reservations.
+2. Pickup instructions.

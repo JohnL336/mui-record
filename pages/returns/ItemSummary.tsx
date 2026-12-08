@@ -1,28 +1,15 @@
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import type { items } from './returnData';
+import { itemPhoto, type items } from './returnData';
 
-// The photo placeholder, name, size and price of one item.
+// The photo, name, size and price of one item.
 function ItemSummary({ item }: { item: (typeof items)[number] }) {
   return (
-    <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', gap: '12px' }}>
-      <Box
-        sx={{
-          width: 72,
-          height: 72,
-          flexShrink: 0,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          bgcolor: '#eeeeee',
-          borderRadius: '4px',
-          color: 'text.secondary',
-          fontSize: 13,
-        }}
-      >
-        Photo
-      </Box>
-      <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+    <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: '12px' }}>
+      {/* No description here: the item name is written right next to it. */}
+      <Avatar variant="rounded" src={itemPhoto(item.id)} alt="" sx={{ width: { xs: 52, sm: 72 }, height: { xs: 52, sm: 72 } }} />
+      <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
         <Typography variant="h3" component="span">
           {item.name}
         </Typography>

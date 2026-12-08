@@ -1,0 +1,38 @@
+Scenario
+
+Daniel is a project manager who receives several meeting invitations.
+
+His calendar currently contains:
+Time	Event
+09:00–10:00	Design review
+10:00–11:00	Available
+11:00–12:00	Client presentation
+12:00–13:00	Lunch
+
+Daniel receives three new invitations:
+- Product planning: 10:00–11:00 (required attendee).
+- Design feedback: 10:30–11:30 (optional attendee).
+- Budget review: 11:00–12:00 (required attendee).
+The Product planning meeting has 8 attendees. The Budget review has only 3.
+
+Daniel can propose alternative times, decline invitations, or accept them tentatively.
+
+He also has the option to suggest that another team member attend in his place.
+
+Your task
+
+Design a calendar experience that helps Daniel identify conflicts and make informed scheduling decisions.
+
+Consider:
+- How to distinguish required and optional attendance.
+- How to prioritize conflicting meetings.
+- How to communicate overlapping events.
+- How to propose alternative times.
+- How delegation should work.
+- How to avoid silently accepting conflicting invitations.
+Deliverable
+
+Up to three desktop frames:
+1. Calendar with conflicting invitations.
+2. Conflict resolution interface.
+3. Updated calendar and invitation responses.

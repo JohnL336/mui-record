@@ -1,0 +1,17 @@
+Scenario
+Sam, Maya, Leo and Nina share a dinner. The bill is $80 and the tip is $16.
+The bill is split equally between all four people. The tip can be covered by one person or split equally. By default, Sam covers it.
+Your task
+Design a bill splitter that allows the group to:
+
+* Enter the bill and the tip.
+* Choose who covers the tip.
+* See exactly what each person owes, and the total.
+* Check the split before saving it.
+
+Consider what happens when an amount is missing or not valid, and when the split does not divide into whole cents.
+Deliverable
+Up to two desktop frames:
+
+1. Bill entry and breakdown.
+2. Review before saving.

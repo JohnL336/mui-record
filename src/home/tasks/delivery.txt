@@ -1,0 +1,39 @@
+Scenario
+
+Sophie ordered a laptop and accessories from an electronics store.
+
+The order contains:
+Item	Price	Delivery
+Laptop	€1,299	Delayed
+Wireless mouse	€59	Ready for delivery
+Laptop sleeve	€39	Ready for delivery
+
+The original delivery date was December 9.
+
+The laptop is now expected on December 12. The accessories are scheduled to arrive on December 9.
+
+Sophie will be away from home on December 9–13.
+
+The store offers the following options:
+- Deliver everything together on December 14.
+- Deliver accessories to a pickup point and the laptop to Sophie's home on December 14.
+- Change the entire order to a different delivery address.
+- Cancel individual items.
+Delivery to a pickup point is free. Changing the delivery address is also free.
+
+Your task
+
+Design an order management flow that helps Sophie reorganize the delivery without accidentally cancelling or delaying items unnecessarily.
+
+Consider:
+- How to communicate partial delivery.
+- How to present different delivery arrangements.
+- Whether changes should apply to individual items or the entire order.
+- How to communicate delivery dates and locations.
+- What happens if an option becomes unavailable during the process.
+Deliverable
+
+Up to three desktop frames:
+1. Order details and delivery status.
+2. Delivery modification.
+3. Updated delivery plan and confirmation.

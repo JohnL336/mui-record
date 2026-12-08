@@ -1,0 +1,36 @@
+Scenario
+
+Alex works remotely and needs a workspace for Wednesday.
+
+Alex searches a coworking platform and finds three options:
+Workspace	Price	Availability
+Open desk	€12	Available
+Private booth	€20	Available
+Meeting room	€35	Available for 2 hours
+
+Alex needs a quiet environment for two video calls, one at 10:00 and another at 14:00.
+
+The private booth is available for the entire day, but it has no external monitor.
+
+The open desk has an external monitor but is located in a shared area.
+
+The meeting room is available from 09:00–11:00 and 13:30–15:30.
+
+All three options include Wi-Fi.
+
+Your task
+
+Design a booking experience that helps Alex compare the available spaces and choose the most appropriate arrangement.
+
+Consider:
+- How to communicate differences between workspace types.
+- Whether Alex should book one workspace or combine multiple bookings.
+- How to display availability and time conflicts.
+- How to communicate the total cost before confirmation.
+- What happens if availability changes during booking.
+Deliverable
+
+Up to three desktop frames:
+1. Workspace search and comparison.
+2. Booking configuration.
+3. Booking confirmation with schedule.

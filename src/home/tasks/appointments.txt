@@ -1,0 +1,50 @@
+Scenario
+
+Sofia is using a healthcare platform to arrange a series of appointments following a referral from her general practitioner.
+
+Her doctor requested:
+- A blood test.
+- An ultrasound examination.
+- A follow-up consultation with a specialist.
+The appointments have dependencies:
+1. The blood test must be completed first.
+2. The ultrasound must be completed before the specialist consultation.
+3. The specialist must have access to both examination results.
+The available appointments are:
+Appointment	Availability
+Blood test	April 8, 09:00 or April 10, 11:00
+Ultrasound	April 9, 14:00 or April 12, 10:00
+Specialist	April 11, 15:00 or April 15, 09:30
+
+The blood test results normally take 48 hours.
+
+The ultrasound results are available immediately.
+
+Sofia prefers morning appointments and wants to complete everything as soon as possible.
+
+The platform allows patients to:
+- Book appointments with different providers.
+- Upload external examination results.
+- Share medical records with selected providers.
+- Reschedule individual appointments.
+- Receive appointment reminders.
+Your task
+
+Design a coordinated appointment-booking experience that helps Sofia complete the required examinations and consultation in the correct order.
+
+Consider:
+- How to communicate dependencies between appointments.
+- How to distinguish confirmed bookings from suggested appointments.
+- How to handle result-processing delays.
+- How to communicate medical-record sharing permissions.
+- How to handle rescheduling when one appointment affects the others.
+- How to prevent booking a specialist consultation before the required results are available.
+Do not assume that all providers use the same scheduling system.
+
+Deliverable
+
+Up to four desktop frames:
+1. Appointment planning overview.
+2. Appointment selection and scheduling.
+3. Medical-record sharing configuration.
+4. Confirmed appointment timeline.

@@ -1,12 +1,14 @@
 import { useState } from 'react';
+import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import AppBar from '@mui/material/AppBar';
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Snackbar from '@mui/material/Snackbar';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import BookingDialog from './BookingDialog';
-import { member, studio } from './classData';
+import { member } from './classData';
 import ConfirmationScreen from './ConfirmationScreen';
 import ScheduleScreen from './ScheduleScreen';
 
@@ -23,6 +25,7 @@ function App() {
     setYogaBooked(true);
     setBookingOpen(false);
     setScreen('confirmation');
+    window.scrollTo(0, 0); // start the confirmation at the top, not where the class cards were
   }
 
   return (
@@ -31,22 +34,32 @@ function App() {
         position="sticky"
         color="transparent"
         elevation={0}
-        sx={{ bgcolor: 'background.paper', boxShadow: '0 1px 0 #e0e0e0' }}
+        sx={{ bgcolor: 'background.default', borderBottom: 1, borderColor: 'divider' }}
       >
-        {/* On a phone the top bar wraps: the "signed in" text moves to its own line. */}
-        <Toolbar sx={{ minHeight: TOP_BAR_HEIGHT, px: { xs: 2, sm: 4 }, flexWrap: { xs: 'wrap', sm: 'nowrap' }, py: { xs: 1, sm: 0 } }}>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontWeight: 700 }}>
-            {studio.name}
-          </Typography>
-          <Button color="inherit" onClick={() => setNoticeOpen(true)} sx={{ fontSize: '1rem', fontWeight: 400, minWidth: 0, mr: 0.5 }}>
+        {/* On a phone the "signed in" text is hidden; the initial in the circle stays. */}
+        <Toolbar
+          sx={{ width: '100%', maxWidth: 1164, mx: 'auto', minHeight: TOP_BAR_HEIGHT, px: { xs: 2, sm: 4 }, gap: 1.5 }}
+        >
+          <Box sx={{ flexGrow: 1 }}>
+            <Typography variant="accent" component="div" sx={{ fontSize: '1.75rem', color: 'primary.main', lineHeight: 1 }}>
+              Northside
+            </Typography>
+            <Typography variant="overline" component="div" sx={{ lineHeight: 1.4, color: 'text.secondary' }}>
+              Studio
+            </Typography>
+          </Box>
+          <Button color="inherit" startIcon={<BookmarkBorderIcon />} onClick={() => setNoticeOpen(true)}>
             My bookings
           </Button>
-          <Typography sx={{ width: { xs: '100%', sm: 'auto' }, order: { xs: 3, sm: 0 } }}>
-            <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>
-              ·{' '}
-            </Box>
+          <Typography variant="body2" sx={{ display: { xs: 'none', sm: 'block' }, color: 'text.secondary' }}>
             Signed in as <strong>{member.name}</strong> · {member.status}
           </Typography>
+          <Avatar
+            alt={`Signed in as ${member.name}`}
+            sx={{ width: 36, height: 36, bgcolor: 'primary.light', color: 'primary.dark', fontSize: '0.875rem' }}
+          >
+            {member.name.charAt(0)}
+          </Avatar>
         </Toolbar>
       </AppBar>
       <Box

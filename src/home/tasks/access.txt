@@ -1,0 +1,39 @@
+Scenario
+
+Chris is an administrator of a project management platform used by a design agency.
+
+The project currently has six members:
+Member	Role
+Chris	Admin
+Morgan	Admin
+Alex	Editor
+Taylor	Editor
+Jamie	Viewer
+Sam	Viewer
+
+A new external contractor, Robin, needs access to one project for two weeks.
+
+Chris wants to:
+- Give Robin permission to edit project tasks.
+- Prevent Robin from viewing financial information.
+- Ensure Robin cannot invite other members.
+- Set access to expire automatically after two weeks.
+Chris also discovers that Morgan, another administrator, has invited an unknown person to the workspace.
+
+Your task
+
+Design an access management experience that helps Chris manage permissions without compromising project security.
+
+Consider:
+- Role-based versus individual permissions.
+- How to communicate inherited permissions.
+- Temporary access and expiration.
+- How to handle suspicious or unauthorized invitations.
+- Whether an administrator can remove another administrator.
+- How to communicate the consequences of changing someone's role.
+Deliverable
+
+Up to three desktop frames:
+1. Members and permissions overview.
+2. Invite contractor and configure access.
+3. Review changes and confirmation.

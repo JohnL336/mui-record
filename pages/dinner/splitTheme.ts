@@ -1,21 +1,49 @@
 import { createTheme } from '@mui/material/styles';
 
-// All the colours and sizes of the dinner bill page live in this file.
+// All the colours and shapes of the dinner bill page live in this file.
+declare module '@mui/material/styles' {
+  interface Palette {
+    dinnerTints: DinnerTints;
+  }
+  interface PaletteOptions {
+    dinnerTints?: DinnerTints;
+  }
+}
+
+// The soft background colours.
+interface DinnerTints {
+  butter: string;
+  lavender: string;
+  mint: string;
+  peach: string;
+  grey: string;
+}
+
+const ink = '#222225';
+const muted = '#5c5b66';
+const line = '#e9e9ec';
+
+// Phones are anything narrower than this.
+const phone = '@media (max-width:599.95px)';
+
 const splitTheme = createTheme({
   palette: {
-    primary: { main: '#1565c0' },
-    background: { default: '#f5f5f5', paper: '#ffffff' },
-    text: { primary: '#212121', secondary: '#616161' },
-    divider: '#e0e0e0',
+    primary: { main: ink, contrastText: '#ffffff' },
+    secondary: { main: '#d8cfff', dark: '#c8bcfb', contrastText: ink },
+    error: { main: '#a8201a' },
+    background: { default: '#ffffff', paper: '#ffffff' },
+    text: { primary: ink, secondary: muted },
+    divider: line,
+    dinnerTints: { butter: '#fdecb9', lavender: '#d8cfff', mint: '#dcf2f1', peach: '#ffdfd0', grey: '#f6f6f7' },
   },
   typography: {
-    fontFamily: 'Roboto, sans-serif',
-    h1: { fontSize: 32, fontWeight: 700, lineHeight: 1.5, letterSpacing: 0 },
-    h2: { fontSize: 22, fontWeight: 700, lineHeight: 1.5, letterSpacing: 0 },
-    h3: { fontSize: 28, fontWeight: 700, lineHeight: 1.5, letterSpacing: 0 },
+    fontFamily: '"Plus Jakarta Sans", sans-serif',
+    h1: { fontSize: 36, fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.02em', [phone]: { fontSize: 28 } },
+    h2: { fontSize: 22, fontWeight: 700, lineHeight: 1.4, letterSpacing: '-0.01em' },
+    h3: { fontSize: 26, fontWeight: 700, lineHeight: 1.35, letterSpacing: '-0.01em', [phone]: { fontSize: 22 } },
     body1: { fontSize: 16, lineHeight: 1.5, letterSpacing: 0 },
     body2: { fontSize: 14, lineHeight: 1.5, letterSpacing: 0 },
-    button: { fontSize: 15, fontWeight: 500, lineHeight: 1.2, letterSpacing: 0, textTransform: 'none' },
+    button: { fontSize: 15, fontWeight: 600, lineHeight: 1.2, letterSpacing: 0, textTransform: 'none' },
   },
   components: {
     MuiCssBaseline: {
@@ -24,78 +52,91 @@ const splitTheme = createTheme({
     MuiButton: {
       defaultProps: { disableElevation: true },
       styleOverrides: {
-        root: {
-          minHeight: 44,
-          borderRadius: 4,
-          // Button labels stay on one line.
-          whiteSpace: 'nowrap',
-          variants: [
-            { props: { variant: 'contained' }, style: { padding: '4px 36px' } },
-            { props: { variant: 'outlined' }, style: { padding: '4px 19px' } },
-          ],
-        },
-        outlined: ({ theme }) => ({ borderColor: theme.palette.primary.main }),
+        // Pill-shaped buttons. Labels stay on one line.
+        root: { minHeight: 52, borderRadius: 999, padding: '4px 28px', whiteSpace: 'nowrap' },
       },
     },
     MuiCard: {
-      defaultProps: { variant: 'outlined' },
+      defaultProps: { elevation: 0 },
       styleOverrides: {
-        root: ({ theme }) => ({
-          borderColor: theme.palette.divider,
-          borderRadius: 8,
-          boxShadow: 'none',
-          padding: 24,
+        root: {
+          borderRadius: 32,
+          padding: 28,
           display: 'flex',
           flexDirection: 'column',
           gap: 16,
-        }),
+          [phone]: { borderRadius: 24, padding: 16 },
+        },
       },
     },
     MuiFormLabel: {
       styleOverrides: {
-        root: ({ theme }) => ({
-          color: theme.palette.text.primary,
-          fontSize: 16,
-          fontWeight: 500,
+        root: {
+          color: ink,
+          fontSize: 14,
+          fontWeight: 600,
           lineHeight: 1.5,
           letterSpacing: 0,
-          '&.Mui-focused': { color: theme.palette.text.primary },
-        }),
+          '&.Mui-focused': { color: ink },
+        },
       },
     },
     MuiOutlinedInput: {
       styleOverrides: {
-        root: { height: 52, borderRadius: 4, fontSize: 18, letterSpacing: 0 },
-        notchedOutline: { borderColor: '#8a8a8a' },
-        input: { boxSizing: 'border-box', height: '100%', padding: '0 14px' },
+        // White fields with no border until they are selected (they sit on the lavender card).
+        root: { height: 52, borderRadius: 18, backgroundColor: '#ffffff', fontSize: 16, fontWeight: 500 },
+        notchedOutline: { borderColor: 'transparent' },
+        input: {
+          boxSizing: 'border-box',
+          height: '100%',
+          padding: '0 18px',
+          // iPhones centre the date and sit it too high. Keep it like the other fields.
+          '&[type="date"]': { appearance: 'none', WebkitAppearance: 'none', minWidth: 0, width: '100%' },
+          '&::-webkit-date-and-time-value': { textAlign: 'left', margin: 0, lineHeight: '52px' },
+        },
       },
     },
     MuiTableCell: {
       styleOverrides: {
-        root: ({ theme }) => ({
+        root: {
           padding: '12px 8px',
-          fontSize: 16,
+          fontSize: 15,
           lineHeight: 1.5,
           letterSpacing: 0,
-          borderBottom: `1px solid ${theme.palette.divider}`,
+          borderBottom: `1px solid ${line}`,
+          [phone]: { padding: '10px 4px', fontSize: 13 },
+        },
+        head: { color: muted, fontSize: 13, fontWeight: 600, [phone]: { fontSize: 12 } },
+      },
+    },
+    MuiAvatar: {
+      styleOverrides: { root: { width: 36, height: 36, color: ink, fontSize: 15, fontWeight: 700 } },
+    },
+    MuiAlert: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          borderRadius: 20,
+          padding: '8px 20px',
+          fontWeight: 600,
+          backgroundColor: theme.palette.dinnerTints.mint,
+          color: ink,
         }),
-        head: ({ theme }) => ({ color: theme.palette.text.secondary, fontSize: 14, fontWeight: 700 }),
       },
     },
     MuiDialog: {
       styleOverrides: {
-        paper: ({ theme }) => ({
+        paper: {
           maxWidth: 600,
-          border: `1px solid ${theme.palette.divider}`,
-          borderRadius: 8,
-          padding: 24,
+          borderRadius: 32,
+          padding: 28,
           margin: 32,
-        }),
+          [phone]: { borderRadius: 24, padding: 16, margin: 12, width: 'calc(100% - 24px)', maxHeight: 'calc(100% - 24px)' },
+        },
       },
     },
     MuiBackdrop: {
       styleOverrides: {
-        root: { variants: [{ props: { invisible: false }, style: { backgroundColor: 'rgba(0, 0, 0, 0.5)' } }] },
+        root: { variants: [{ props: { invisible: false }, style: { backgroundColor: 'rgba(34, 34, 37, 0.5)' } }] },
       },
     },
   },

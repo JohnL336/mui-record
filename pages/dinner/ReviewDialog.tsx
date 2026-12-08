@@ -26,11 +26,11 @@ function ReviewDialog({ open, split, payer, details, onEdit, onSave }: Props) {
       <DialogContent sx={{ p: 0, flex: '0 1 auto' }}>
         <SplitTable split={split} payer={payer} details={details} />
       </DialogContent>
-      <DialogActions disableSpacing sx={{ p: 0, mt: 2, gap: '12px', justifyContent: 'flex-start' }}>
-        <Button variant="contained" onClick={onSave}>
+      <DialogActions disableSpacing sx={{ p: 0, mt: 2, gap: '12px' }}>
+        <Button variant="contained" onClick={onSave} sx={{ flex: 1 }}>
           Save split
         </Button>
-        <Button variant="outlined" onClick={onEdit}>
+        <Button variant="contained" color="secondary" onClick={onEdit}>
           Edit
         </Button>
       </DialogActions>

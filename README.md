@@ -1,20 +1,12 @@
 # MUI practice pages
 
-Practice pages built with React, Vite and MUI (Material UI). All the content is invented sample content.
+A UX / UI practice portfolio: clickable prototypes built with React, Vite and MUI (Material UI). All the people, companies and data in them are invented.
 
-## Open the pages online
+## Open it online
 
-| Page | Link |
-|---|---|
-| Store returns (3 steps) | [Open](https://johnl336.github.io/mui-record/pages/returns/) |
-| Dinner bill splitter | [Open](https://johnl336.github.io/mui-record/pages/dinner/) |
-| City Library reservations | [Open](https://johnl336.github.io/mui-record/pages/library/) |
-| Fitness studio with booking | [Open](https://johnl336.github.io/mui-record/pages/booking/) |
-| Fitness studio schedule (the "before" version) | [Open](https://johnl336.github.io/mui-record/pages/schedule/) |
-| First practice cards (rate your session) | [Open](https://johnl336.github.io/mui-record/pages/practice/) |
+**<https://johnl336.github.io/mui-record/>**
 
-The main address, <https://johnl336.github.io/mui-record/>, shows the store returns page too.
-The pages fit both desktop and phone screens.
+The start page shows all 16 pieces. Each one has a prototype and a brief page with the scenario, the task, the deliverable and short instructions. The pages fit both desktop and phone screens.
 
 ## Run on your computer
 
@@ -23,7 +15,15 @@ npm install
 npm run dev
 ```
 
-Then open <http://localhost:5173/>. The same six pages are at `/pages/returns/`, `/pages/dinner/`, `/pages/library/`, `/pages/booking/`, `/pages/schedule/` and `/pages/practice/` (keep the `/` at the end).
+Then open <http://localhost:5173/>.
+
+## Where things are
+
+| Folder | What it holds |
+|---|---|
+| `pages/` | One folder per prototype |
+| `src/home/` | The start page and brief pages |
+| `public/previews/` | The pictures on the start page (remade with `scripts/update-previews.ps1`) |
 
 ## How it is put online
 

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import DropOffPage from './DropOffPage';
 import OrderPage from './OrderPage';
@@ -47,27 +49,21 @@ function App() {
 
   return (
     <>
-      <Box
-        component="header"
-        sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'flex-start',
-          gap: 2,
-          px: 4,
-          py: 2,
-          bgcolor: 'background.paper',
-          borderBottom: 1,
-          borderColor: 'divider',
-        }}
-      >
-        <Typography sx={{ fontSize: 20, fontWeight: 700 }}>Everyday Store</Typography>
-        <Typography>
-          Signed in as <strong>Taylor</strong>
-        </Typography>
-      </Box>
+      <AppBar>
+        <Toolbar>
+          <Typography variant="h6" component="p">
+            Everyday Store
+          </Typography>
+          <Typography>
+            Signed in as <strong>Taylor</strong>
+          </Typography>
+        </Toolbar>
+      </AppBar>
 
-      <Box component="main" sx={{ maxWidth: 1164, mx: 'auto', p: 4, display: 'flex', flexDirection: 'column', gap: '20px' }}>
+      <Box
+        component="main"
+        sx={{ maxWidth: 1164, mx: 'auto', p: { xs: 2, sm: 4 }, display: 'flex', flexDirection: 'column', gap: '20px' }}
+      >
         {page === ORDER && <OrderPage onReturn={() => go(SETUP)} />}
         {page === SETUP && (
           <SetupPage

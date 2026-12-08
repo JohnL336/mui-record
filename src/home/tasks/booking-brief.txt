@@ -1,0 +1,23 @@
+Scenario
+Jamie opens a fitness studio's website on a laptop to find a class after work on Thursday. Jamie is signed in, and their membership covers both classes.
+There are two classes at the Riverside location:
+
+* Pilates, 6:00-6:50 p.m., full, with 3 people on the waitlist.
+* Yoga, 6:30-7:30 p.m., with 2 spots left.
+
+The classes overlap, so Jamie can only attend one. Cancelling is free until 4:30 p.m. on Thursday. After that, the class counts as used.
+Your task
+Design a booking experience that allows Jamie to:
+
+* Compare the two classes.
+* Book a class and know exactly when, where and what it costs.
+* Join a waitlist and understand that it is not a booking.
+* Know how and until when to cancel.
+
+Consider how to communicate that a spot is not held until Jamie confirms.
+Deliverable
+Up to three desktop frames:
+
+1. Class schedule, including the waitlist state.
+2. Booking details and confirmation step.
+3. Booking confirmed.

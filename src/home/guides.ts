@@ -1,0 +1,84 @@
+// Short "how to use the prototype" steps shown under each brief.
+export const guides: Record<string, string[]> = {
+  booking: [
+    'Compare the two Thursday classes.',
+    'Press "Book Yoga", read the details, then "Confirm booking".',
+    'Also try "Join waitlist" on the full Pilates class.',
+  ],
+  library: [
+    'Find the book with the earliest pickup deadline.',
+    'Press "Pickup instructions" on a ready book.',
+    'Close the window and compare the other books.',
+  ],
+  dinner: [
+    'Change the bill or the tip.',
+    'Choose who covers the tip and watch the amounts update.',
+    'Press "Review split", then "Save split".',
+  ],
+  returns: [
+    'Press "Return items".',
+    'Keep the jacket ticked, choose a reason and press "Create return".',
+    'On the last screen, press "Email me the code".',
+  ],
+  meeting: [
+    'Read the summary and action items.',
+    'Press "Edit" on a wrongly assigned action item, change the person and save.',
+    'Press "Share externally" and check what the consultant will receive.',
+    'Press "Review and share", then "Share now".',
+  ],
+  coworking: [
+    'Compare the workspaces for the day with two calls.',
+    'Press "Plan this" and check the choices.',
+    'Press "Confirm booking". Availability changes once, so pick another option and confirm again.',
+  ],
+  subscription: [
+    'Press "Cancel subscription" or "Pause subscription".',
+    'Read what happens to your files and try the download.',
+    'Confirm, then try undoing it.',
+  ],
+  expenses: [
+    'Press "Compare both" to look at the possible duplicate receipt.',
+    'Merge the two into one, or reject one.',
+    'Select expenses, press "Review and approve", then confirm.',
+  ],
+  access: [
+    'Press "Invite contractor", set the access and end date, then "Review access".',
+    'Check the summary and confirm.',
+    'Press "Review invitation" to deal with the unknown invite.',
+  ],
+  delivery: [
+    'See which item is late.',
+    'Press "Change delivery" and choose a new arrangement.',
+    'Press "Confirm new delivery plan". You can also try "Cancel item".',
+  ],
+  calendar: [
+    'Press "Resolve conflicts".',
+    'Choose a response for each invitation.',
+    'Press "Review responses", then "Send 3 responses".',
+  ],
+  payment: [
+    'Press "Update payment method" and try the card that gets declined.',
+    'Press "Use the working test card" and finish the payment.',
+    'In the prototype controls, change "View as" and "Date and time" to see other roles.',
+  ],
+  flight: [
+    'Press "Change return flight" and pick a new flight.',
+    'Check the total and press "Confirm and pay".',
+    'The first choice sells out, so review the remaining flight.',
+  ],
+  learning: [
+    'Press "Plan study days" to place your study hours.',
+    'Use "Miss next day" in the prototype controls to fall behind.',
+    'Pick a suggested fix and press "Confirm change".',
+  ],
+  budget: [
+    'Open the item that needs your confirmation.',
+    'Switch "View as" to James to see the other person\'s side.',
+    'Try "Approvals & disputes" and "Add transaction".',
+  ],
+  appointments: [
+    'Press "Use these times" on one of the two plans, then request the appointments.',
+    'Share the results with the specialist.',
+    'Open the timeline and use "Skip ahead in time" to see a late result.',
+  ],
+};
